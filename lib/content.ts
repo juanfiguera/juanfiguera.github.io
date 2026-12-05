@@ -25,6 +25,7 @@ export type Education = {
 export type ProjectCategory =
   | "AI Governance"
   | "Thinking Tools"
+  | "Infrastructure"
   | "Writing"
   | "Gaming"
   | "Art";
@@ -33,6 +34,7 @@ export type ProjectCategory =
 export const projectCategories: ProjectCategory[] = [
   "AI Governance",
   "Thinking Tools",
+  "Infrastructure",
   "Writing",
   "Gaming",
   "Art",
@@ -265,6 +267,18 @@ export const site: Site = {
       date: "2026 →",
       desc: "Open-source app for chatting with AI impressions of anyone. Put a few in a room together and watch them riff off each other.",
       tags: ["Open Source", "AI Personas"],
+    },
+    {
+      category: "Infrastructure",
+      label: "Open source",
+      live: true,
+      title: "Subsola",
+      sub: "What's under the street, from public records",
+      url: "https://subsola.com",
+      urlLabel: "subsola.com",
+      date: "2026 →",
+      desc: "Type an address and see the utilities on record under the street, drawn in 3D at their expected depths, plus who has dug there and whether the water line is lead. Ten US cities, rebuilt nightly, with an MCP server for your AI assistant.",
+      tags: ["Open Source", "Maps", "MCP"],
     },
     {
       category: "Writing",
