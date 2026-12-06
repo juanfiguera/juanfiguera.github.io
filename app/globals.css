@@ -7,6 +7,8 @@
   --line: #c9c3b3;
   --line-soft: #d9d3c3;
   --shu: #a8361e;
+  --radius: 4px;
+  --radius-sm: 3px;
 }
 
 * {
@@ -271,6 +273,7 @@ i {
   font-weight: 400;
   padding: 2px 8px;
   border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
 }
 .role-body .title {
   font-family: var(--font-plex), system-ui, sans-serif;
@@ -385,6 +388,7 @@ i {
   color: var(--ink-mute);
   background: transparent;
   border: 1px solid var(--line);
+  border-radius: var(--radius);
   padding: 12px 20px;
   cursor: pointer;
   transition:
@@ -499,6 +503,7 @@ i {
   order: -1;
   max-width: 360px;
   border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
   overflow: hidden;
   transition: border-color 0.2s ease;
 }
@@ -744,6 +749,7 @@ i {
   margin: 0 0 36px;
   background: var(--paper-deep);
   border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
   overflow: hidden;
 }
 .note-video iframe {
@@ -808,6 +814,7 @@ i {
   line-height: 1.35;
   background: var(--paper-deep);
   border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
   padding: 16px 20px;
   margin: 0 0 18px;
   overflow-x: auto;
@@ -830,6 +837,7 @@ i {
   background: var(--paper-deep);
   padding: 1px 6px;
   border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
   color: var(--ink);
   letter-spacing: 0;
 }
@@ -854,6 +862,7 @@ i {
   font-size: 13px;
   line-height: 1.55;
   border: 1px solid var(--line);
+  border-radius: var(--radius);
   background: var(--paper-deep);
   padding: 14px 18px;
   width: 220px;
