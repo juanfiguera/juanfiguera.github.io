@@ -26,7 +26,7 @@ export type ProjectCategory =
   | "AI Governance"
   | "Agentic Commerce"
   | "Thinking Tools"
-  | "Infrastructure"
+  | "Physical Infrastructure"
   | "Writing"
   | "Gaming"
   | "Art";
@@ -36,7 +36,7 @@ export const projectCategories: ProjectCategory[] = [
   "AI Governance",
   "Agentic Commerce",
   "Thinking Tools",
-  "Infrastructure",
+  "Physical Infrastructure",
   "Writing",
   "Gaming",
   "Art",
@@ -290,7 +290,7 @@ export const site: Site = {
       tags: ["Open Source", "AI Personas"],
     },
     {
-      category: "Infrastructure",
+      category: "Physical Infrastructure",
       label: "Open source",
       live: true,
       title: "Subsola",
