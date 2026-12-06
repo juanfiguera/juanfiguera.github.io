@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import {
   highlight,
@@ -82,6 +83,18 @@ export function Projects() {
                 </a>
               </div>
             </div>
+            {p.thumbnail && (
+              // The title already links here, so keep this copy out of the tab order and screen reader.
+              <a
+                className="project-thumb"
+                href={p.url}
+                tabIndex={-1}
+                aria-hidden="true"
+                {...linkProps}
+              >
+                <Image src={p.thumbnail} alt="" width={800} height={420} />
+              </a>
+            )}
           </article>
         );
       })}

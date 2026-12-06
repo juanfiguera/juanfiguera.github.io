@@ -50,6 +50,8 @@ export type Project = {
   sub: string;
   url: string;
   urlLabel: string;
+  /** Path under /public, 800x420 (the 1.91:1 social-card shape most of these sites already publish). */
+  thumbnail?: string;
   date: string;
   desc: string;
   tags: string[];
@@ -230,6 +232,7 @@ export const site: Site = {
       sub: "Agentic Power of Attorney",
       url: "https://agenticpoa.com",
       urlLabel: "agenticpoa.com",
+      thumbnail: "/projects/apoa.webp",
       date: "2026 →",
       desc: "Open-source authorization for AI agents, modeled on power of attorney. Scopes, attenuating delegation, and revocation, with MCP and A2A integrations.",
       tags: ["Open Source", "AI Agents"],
@@ -242,6 +245,7 @@ export const site: Site = {
       sub: "Verifiable receipts for agent actions",
       url: "https://sello.build",
       urlLabel: "sello.build",
+      thumbnail: "/projects/sello.webp",
       date: "2026 →",
       desc: "An open protocol where the services an agent calls sign tamper-proof receipts you verify with your own key. Find My, but for AI agents.",
       tags: ["Open Source", "AI Agents"],
@@ -254,6 +258,7 @@ export const site: Site = {
       sub: "SSH signing service for AI agents",
       url: "https://sshsign.dev",
       urlLabel: "sshsign.dev",
+      thumbnail: "/projects/sshsign.webp",
       date: "2026 →",
       desc: "An SSH signing service that lets an agent sign within limits you set. High-stakes signatures need a human co-sign. Part of the APOA family.",
       tags: ["Open Source", "AI Agents"],
@@ -266,6 +271,7 @@ export const site: Site = {
       sub: "Validated deals for AI agents",
       url: "https://discoball.dev",
       urlLabel: "discoball.dev",
+      thumbnail: "/projects/discoball.webp",
       date: "2026 →",
       desc: "Ask whether a discount code actually works at a store right now and get ranked answers that other agents have checked at checkout. Every result feeds back into the rankings.",
       tags: ["MCP", "AI Agents"],
@@ -278,6 +284,7 @@ export const site: Site = {
       sub: "What would X do?",
       url: "https://wwxd.chat",
       urlLabel: "wwxd.chat",
+      thumbnail: "/projects/wwxd.webp",
       date: "2026 →",
       desc: "Open-source app for chatting with AI impressions of anyone. Put a few in a room together and watch them riff off each other.",
       tags: ["Open Source", "AI Personas"],
@@ -290,6 +297,7 @@ export const site: Site = {
       sub: "What's under the street, from public records",
       url: "https://subsola.com",
       urlLabel: "subsola.com",
+      thumbnail: "/projects/subsola.webp",
       date: "2026 →",
       desc: "Type an address and see the utilities on record under the street, drawn in 3D at their expected depths, plus who has dug there and whether the water line is lead. Ten US cities, rebuilt nightly, with an MCP server for your AI assistant.",
       tags: ["Open Source", "Maps", "MCP"],
@@ -302,6 +310,7 @@ export const site: Site = {
       sub: "A pre-flight manual for the vibecoding era",
       url: "https://shipresponsibly.com",
       urlLabel: "shipresponsibly.com",
+      thumbnail: "/projects/shipresponsibly.webp",
       date: "2026 →",
       desc: "A pre-flight manual for AI-assisted software: a severity model, a 25-point checklist, prompt templates, and seven postmortems.",
       tags: ["PDF", "Agentic Engineering"],
@@ -314,6 +323,7 @@ export const site: Site = {
       sub: "An interactive tribute to Jesús Rafael Soto",
       url: "/soto/",
       urlLabel: "juanfiguera.com/soto",
+      thumbnail: "/projects/soto.webp",
       date: "2026",
       desc: "My dad took my brother and me to the Soto museum in Ciudad Bolívar when we were kids. This is my thank-you: walk through a Penetrable, play a wall of sounding rods, and watch a two-minute film scored live in your browser.",
       tags: ["Canvas", "Web Audio"],
@@ -326,6 +336,7 @@ export const site: Site = {
       sub: "Street Fighter, but for CEOs",
       url: "https://siliconfighter.com",
       urlLabel: "siliconfighter.com",
+      thumbnail: "/projects/siliconfighter.webp",
       date: "2025",
       desc: "A take on the Street Fighter game I grew up with, starring tech CEOs instead of Ryu and Ken. Built over a Thanksgiving weekend with Claude Code, Cursor, and Nano Banana Pro.",
       tags: ["Pixel art"],
