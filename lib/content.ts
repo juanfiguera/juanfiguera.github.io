@@ -24,6 +24,7 @@ export type Education = {
 
 export type ProjectCategory =
   | "AI Governance"
+  | "Agentic Commerce"
   | "Thinking Tools"
   | "Infrastructure"
   | "Writing"
@@ -33,6 +34,7 @@ export type ProjectCategory =
 /** Pill order for the project filter (rendered after an implicit "All"). */
 export const projectCategories: ProjectCategory[] = [
   "AI Governance",
+  "Agentic Commerce",
   "Thinking Tools",
   "Infrastructure",
   "Writing",
@@ -255,6 +257,18 @@ export const site: Site = {
       date: "2026 →",
       desc: "An SSH signing service that lets an agent sign within limits you set. High-stakes signatures need a human co-sign. Part of the APOA family.",
       tags: ["Open Source", "AI Agents"],
+    },
+    {
+      category: "Agentic Commerce",
+      label: "MCP server",
+      live: true,
+      title: "Discoball",
+      sub: "Validated deals for AI agents",
+      url: "https://discoball.dev",
+      urlLabel: "discoball.dev",
+      date: "2026 →",
+      desc: "Ask whether a discount code actually works at a store right now and get ranked answers that other agents have checked at checkout. Every result feeds back into the rankings.",
+      tags: ["MCP", "AI Agents"],
     },
     {
       category: "Thinking Tools",
