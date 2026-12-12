@@ -1,0 +1,552 @@
+/* Notarized Agents. Every class is nz- prefixed because global CSS imported by a
+   page stays loaded after client-side navigation. The essay reuses .note-page. */
+
+.nz-top {
+  padding-bottom: 0;
+}
+.nz-hero {
+  padding-bottom: clamp(24px, 4vh, 40px);
+}
+.nz-dek {
+  margin-top: 18px;
+  max-width: 60ch;
+}
+
+/* ——— Story: a figure pinned in place while the reader scrolls through it ———
+   The track is tall so each step gets its own stretch of scrolling. */
+.nz-story {
+  max-width: 920px;
+  height: calc(100svh + 5 * 60svh);
+  margin: 0 auto clamp(40px, 8vh, 90px);
+  padding: 0 clamp(16px, 4vw, 40px);
+  position: relative;
+  z-index: 2;
+}
+.nz-story-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px 0;
+}
+.nz-story-text {
+  min-height: 8.6em;
+  margin-bottom: 12px;
+}
+@media (min-width: 700px) {
+  .nz-story-text {
+    min-height: 7.2em;
+  }
+}
+.nz-fig {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--shu);
+}
+.nz-story-text h2 {
+  font-weight: 500;
+  font-size: clamp(21px, 3vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 6px 0 6px;
+}
+.nz-story-text p {
+  color: var(--ink-mute);
+  max-width: 62ch;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nz-story-text h2,
+  .nz-story-text p {
+    animation: nz-rise 0.45s ease both;
+  }
+  .nz-story-text p {
+    animation-delay: 0.08s;
+  }
+}
+@keyframes nz-rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.nz-plate {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(8px, 2vw, 20px);
+}
+/* Shrink the drawing on short screens so the whole figure stays on screen. */
+.nz-plate .nz-drawing {
+  max-height: calc(100svh - 16em);
+}
+.nz-only-wide {
+  display: none;
+}
+@media (min-width: 700px) {
+  .nz-only-wide {
+    display: block;
+  }
+  .nz-only-tall {
+    display: none;
+  }
+}
+.nz-scroll-hint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nz-scroll-hint {
+    animation: nz-nudge 1.6s ease-in-out infinite;
+  }
+}
+@keyframes nz-nudge {
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.nz-segments {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 10px;
+}
+.nz-segment {
+  height: 28px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  position: relative;
+}
+.nz-segment::before,
+.nz-segment-fill {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  height: 4px;
+  border-radius: 2px;
+}
+.nz-segment::before {
+  right: 0;
+  background: var(--line-soft);
+}
+.nz-segment-fill {
+  width: 0;
+  background: var(--shu);
+}
+.nz-segment[data-state="done"] .nz-segment-fill {
+  width: 100%;
+  background: var(--ink-mute);
+}
+/* --within is the scroll position inside the current step, set from Story.tsx. */
+.nz-segment[data-state="active"] .nz-segment-fill {
+  width: calc(var(--within, 0) * 100%);
+}
+
+/* ——— The drawing ——— */
+.nz-drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.nz-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nz-paper {
+  fill: var(--paper);
+}
+.nz-faint {
+  stroke: var(--line);
+}
+.nz-dashed {
+  stroke-dasharray: 4 5;
+}
+.nz-shu-stroke {
+  stroke: var(--shu);
+}
+.nz-shu-fill {
+  fill: var(--shu);
+}
+.nz-shu-dot,
+.nz-shu-box,
+.nz-seal-pad {
+  fill: var(--shu);
+}
+.nz-paper-fill {
+  fill: var(--paper);
+}
+.nz-phone .nz-screen-label {
+  letter-spacing: 0.06em;
+}
+.nz-tag,
+.nz-inner-tag,
+.nz-screen-label,
+.nz-note-text {
+  font-family: var(--font-mono), monospace;
+}
+.nz-tag {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+.nz-inner-tag {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+.nz-screen-label {
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  fill: var(--ink-mute);
+}
+.nz-screen {
+  font-family: var(--font-plex), system-ui, sans-serif;
+  font-size: 13px;
+  fill: var(--ink);
+}
+.nz-small-screen {
+  font-size: 11px;
+}
+.nz-strong {
+  font-weight: 500;
+}
+.nz-note-text {
+  font-size: 11px;
+  fill: var(--ink-mute);
+}
+.nz-note-text.nz-shu-fill {
+  fill: var(--shu);
+}
+.nz-stamp {
+  fill: none;
+  stroke: var(--shu);
+  stroke-width: 1.5;
+}
+.nz-stamp-text {
+  font-family: var(--font-mono), monospace;
+  font-size: 7.5px;
+  letter-spacing: 0.1em;
+  text-anchor: middle;
+  fill: var(--shu);
+}
+
+/* Parts are visible on the steps in data-show. Entrance effects run only on the
+   step in data-enter, after the part's own delay (--d). */
+.nz-part {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.nz-drawing[data-step="0"] .nz-part[data-show~="0"],
+.nz-drawing[data-step="1"] .nz-part[data-show~="1"],
+.nz-drawing[data-step="2"] .nz-part[data-show~="2"],
+.nz-drawing[data-step="3"] .nz-part[data-show~="3"],
+.nz-drawing[data-step="4"] .nz-part[data-show~="4"] {
+  opacity: 1;
+}
+.nz-drawing[data-step="0"] .nz-part[data-enter="0"],
+.nz-drawing[data-step="1"] .nz-part[data-enter="1"],
+.nz-drawing[data-step="2"] .nz-part[data-enter="2"],
+.nz-drawing[data-step="3"] .nz-part[data-enter="3"],
+.nz-drawing[data-step="4"] .nz-part[data-enter="4"] {
+  animation: nz-appear 0.5s ease var(--d) both;
+}
+.nz-drawing[data-step="0"] .nz-part[data-enter="0"] .nz-draw,
+.nz-drawing[data-step="1"] .nz-part[data-enter="1"] .nz-draw,
+.nz-drawing[data-step="2"] .nz-part[data-enter="2"] .nz-draw,
+.nz-drawing[data-step="3"] .nz-part[data-enter="3"] .nz-draw,
+.nz-drawing[data-step="4"] .nz-part[data-enter="4"] .nz-draw {
+  stroke-dasharray: 1;
+  animation: nz-draw 0.9s ease-in-out var(--d) both;
+}
+@keyframes nz-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes nz-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The stamp comes down, presses, and lifts away. */
+.nz-drawing[data-step="3"] .nz-part.nz-stamp-tool[data-enter="3"] {
+  animation: nz-stamp-out 1.6s ease both;
+}
+.nz-drawing[data-step="3"] .nz-press {
+  animation: nz-press 1.2s ease-in-out both;
+}
+@keyframes nz-press {
+  0% {
+    transform: translateY(-40px);
+  }
+  55%,
+  70% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-36px);
+  }
+}
+@keyframes nz-stamp-out {
+  0%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* A sealed copy flies from the receipt to the newest block in the log. */
+.nz-flight {
+  transform: translate(var(--tx), var(--ty));
+}
+.nz-drawing[data-step="4"] .nz-part.nz-flight[data-enter="4"] {
+  animation: nz-flight 1.3s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+@keyframes nz-flight {
+  0% {
+    opacity: 0;
+    transform: translate(var(--fx), var(--fy)) scale(1.4);
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+    transform: translate(var(--tx), var(--ty)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(1);
+  }
+}
+
+/* ——— Essay extras ——— */
+.nz-essay {
+  padding-top: 0;
+}
+.nz-essay > h2:first-child {
+  margin-top: 0;
+}
+
+.nz-table-wrap {
+  overflow-x: auto;
+  max-width: 72ch;
+  margin-bottom: 18px;
+}
+.nz-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.nz-table th,
+.nz-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: left;
+}
+.nz-table thead th {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--shu);
+  border-bottom-color: var(--line);
+}
+.nz-table tbody th {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+.nz-table td,
+.nz-table thead th:not(:first-child) {
+  text-align: center;
+  width: 84px;
+}
+.nz-table thead th:not(:first-child) {
+  line-height: 1.3;
+  vertical-align: bottom;
+}
+.nz-mark {
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  color: var(--line);
+}
+.nz-mark-yes,
+.nz-mark-partial {
+  color: var(--ink);
+}
+.nz-self th,
+.nz-self .nz-mark {
+  color: var(--shu);
+  font-weight: 500;
+}
+
+/* What it protects against */
+.nz-whatif {
+  max-width: 72ch;
+  margin-bottom: 18px;
+}
+.nz-whatif-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.nz-whatif-option {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink-soft);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.nz-whatif-option:hover {
+  border-color: var(--ink);
+}
+.nz-whatif-option[aria-checked="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.nz-whatif-results {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px 28px;
+}
+@media (min-width: 640px) {
+  .nz-whatif-results {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.nz-verdict {
+  border-left: 2px solid var(--line);
+  padding-left: 14px;
+}
+.nz-verdict.is-covered {
+  border-left-color: var(--shu);
+}
+.nz-verdict-head {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-mute);
+  margin-bottom: 4px;
+}
+.nz-verdict.is-covered strong {
+  color: var(--shu);
+  font-weight: 500;
+}
+.nz-verdict.is-open strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.nz-essay .nz-verdict p {
+  font-size: 15px;
+  margin-bottom: 0;
+}
+
+.nz-btn {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.nz-btn:hover {
+  border-color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nz-part,
+  .nz-part .nz-draw,
+  .nz-stamp-tool,
+  .nz-press,
+  .nz-flight {
+    transition: none !important;
+    animation: none !important;
+  }
+  .nz-stamp-tool,
+  .nz-flight {
+    display: none;
+  }
+}
+
+/* Paper and code links under the dek, so they are one click from the top. */
+.nz-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+}
+.nz-link {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  transition: border-color 0.2s ease;
+}
+.nz-link:hover {
+  border-color: var(--ink);
+}
+
+/* The paper's last line, set as the beat that closes the figure. */
+.nz-closing {
+  max-width: 24ch;
+  margin: 0 auto clamp(56px, 10vh, 110px);
+  text-align: center;
+  font-size: clamp(24px, 3.4vw, 36px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.nz-screen.nz-shu-fill {
+  fill: var(--shu);
+}

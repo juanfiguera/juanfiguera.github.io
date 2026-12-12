@@ -7,8 +7,8 @@
   --line: #c9c3b3;
   --line-soft: #d9d3c3;
   --shu: #a8361e;
-  --radius: 4px;
-  --radius-sm: 3px;
+  --radius: 8px;
+  --radius-sm: 5px;
 }
 
 * {
@@ -718,6 +718,11 @@ i {
 .pub-url:hover {
   color: var(--shu);
   text-decoration-color: var(--shu);
+}
+.pub-explainer {
+  display: block;
+  margin-top: 8px;
+  color: var(--shu);
 }
 
 /* ——— Note detail page ——— */

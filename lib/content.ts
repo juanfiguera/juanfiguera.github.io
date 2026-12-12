@@ -94,6 +94,8 @@ export type Publication = {
   url: string;
   urlLabel: string;
   desc: string;
+  /** Path to an on-site illustrated explainer, if there is one. */
+  explainer?: string;
 };
 
 export type Site = {
@@ -353,6 +355,7 @@ export const site: Site = {
       identifier: "arXiv:2606.04193 [cs.CR]",
       url: "https://arxiv.org/abs/2606.04193",
       urlLabel: "arxiv.org/abs/2606.04193",
+      explainer: "/notarized/",
       desc: "A protocol for tamper-evident receipts of AI agent actions: the service an agent calls signs proof of what it observed and publishes it to a public transparency log, so the owner can reconstruct the trail without trusting the agent or its operator.",
     },
   ],

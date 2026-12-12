@@ -34,6 +34,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.5,
     },
+    {
+      url: `${SITE_URL}/notarized/`,
+      lastModified: "2026-12-12",
+      changeFrequency: "yearly",
+      priority: 0.6,
+    },
     ...notes.map((n) => ({
       // trailingSlash: true in next.config.ts, so note routes end with "/".
       url: `${SITE_URL}/notes/${n.slug}/`,
