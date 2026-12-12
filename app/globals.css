@@ -539,6 +539,14 @@ i {
     margin-top: 6px;
   }
 }
+/* On wide screens the thumbnail hangs into the right margin, so it can grow
+   without squeezing the text column. */
+@media (min-width: 1200px) {
+  .project-thumb {
+    width: 300px;
+    max-width: none;
+  }
+}
 .project-date {
   font-family: var(--font-mono), monospace;
   font-size: 11px;
