@@ -44,8 +44,11 @@ export const metadata: Metadata = {
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  // data-scroll-behavior lets Next turn off smooth scrolling while it changes
+  // pages, so a new page opens at the top instead of gliding up from the old
+  // scroll position.
   return (
-    <html lang="en" className={`${plex.variable} ${mono.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${plex.variable} ${mono.variable}`}>
       <body>
         {children}
         <AgentConsole />
