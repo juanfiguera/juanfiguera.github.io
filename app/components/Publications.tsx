@@ -13,27 +13,37 @@ export function Publications() {
           </div>
           <div>
             <h3>
-              <a href={pub.url} target="_blank" rel="noopener noreferrer">
-                {pub.title} <span className="arrow">↗</span>
-              </a>
+              {/* With an explainer on this site, the title opens it and arXiv
+                  moves to the links row below. */}
+              {pub.explainer ? (
+                <Link href={pub.explainer}>
+                  {pub.title} <span className="arrow">→</span>
+                </Link>
+              ) : (
+                <a href={pub.url} target="_blank" rel="noopener noreferrer">
+                  {pub.title} <span className="arrow">↗</span>
+                </a>
+              )}
             </h3>
             <div className="pub-cite">
               {pub.authors}. {pub.identifier}
             </div>
             <p>{pub.desc}</p>
-            <a
-              className="pub-url"
-              href={pub.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {pub.urlLabel}
-            </a>
-            {pub.explainer ? (
-              <Link className="pub-url pub-explainer" href={pub.explainer}>
-                Read the illustrated version →
-              </Link>
-            ) : null}
+            <div className="pub-links">
+              {pub.explainer ? (
+                <Link className="pub-url" href={pub.explainer}>
+                  Illustrated version
+                </Link>
+              ) : null}
+              <a
+                className="pub-url"
+                href={pub.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {pub.urlLabel}
+              </a>
+            </div>
           </div>
         </article>
       ))}

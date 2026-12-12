@@ -727,10 +727,10 @@ i {
   color: var(--shu);
   text-decoration-color: var(--shu);
 }
-.pub-explainer {
-  display: block;
-  margin-top: 8px;
-  color: var(--shu);
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
 }
 
 /* ——— Note detail page ——— */
