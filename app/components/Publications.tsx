@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { site } from "@/lib/content";
 import { SectionHead } from "./SectionHead";
 
@@ -28,6 +29,11 @@ export function Publications() {
             >
               {pub.urlLabel}
             </a>
+            {pub.explainer ? (
+              <Link className="pub-url pub-explainer" href={pub.explainer}>
+                Read the illustrated version →
+              </Link>
+            ) : null}
           </div>
         </article>
       ))}

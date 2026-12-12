@@ -719,6 +719,11 @@ i {
   color: var(--shu);
   text-decoration-color: var(--shu);
 }
+.pub-explainer {
+  display: block;
+  margin-top: 8px;
+  color: var(--shu);
+}
 
 /* ——— Note detail page ——— */
 .note-page {
